@@ -2,7 +2,7 @@ baseURL = "https://example.com"
 theme = 'hugo-bearblog'
 
 title = "Martin Lillebo"
-languageCode = "en"
+locale = "en"
 
 enableRobotsTXT = true
 
