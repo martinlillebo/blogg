@@ -1,4 +1,4 @@
-baseURL = "https://example.com"
+baseURL = "https://martinlillebo.no/"
 theme = 'hugo-bearblog'
 
 title = "Martin Lillebo"
@@ -13,7 +13,7 @@ disableKinds = ["taxonomy", "term"]
 
 [params]
   # TODO: replace with a real one-line description of the site.
-  description = "TODO: site description"
+  description = "TODO: Tekst her"
   title = "Martin Lillebo"
   hideMadeWithLine = true
   dateFormat = "2006-01-02"
