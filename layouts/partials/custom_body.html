@@ -1,0 +1,115 @@
+<script>
+  (function () {
+    var root = document.documentElement;
+    var modes = ["newspaper", "interstellar"];
+
+    var date = document.querySelector(".np-date");
+    if (date) {
+      date.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    }
+
+    var random = function (seed) {
+      return function () {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+    };
+
+    var starfield, drawStars;
+    var buildStarfield = function () {
+      starfield = document.createElement("div");
+      starfield.className = "starfield";
+      starfield.setAttribute("aria-hidden", "true");
+      var canvas = document.createElement("canvas");
+      starfield.appendChild(canvas);
+
+      var r = random(7);
+      for (var i = 0; i < 22; i++) {
+        var star = document.createElement("span");
+        star.className = i % 5 === 0 ? "twinkle flare" : "twinkle";
+        star.style.left = (r() * 100).toFixed(2) + "%";
+        star.style.top = (r() * 100).toFixed(2) + "%";
+        star.style.animationDuration = (4 + r() * 6).toFixed(1) + "s";
+        star.style.animationDelay = (-r() * 10).toFixed(1) + "s";
+        starfield.appendChild(star);
+      }
+
+      var ship = document.createElement("div");
+      ship.className = "ship";
+      ship.innerHTML =
+        '<svg viewBox="0 0 48 24" width="44" height="22">' +
+        '<path class="flame" d="M11 8.5 1 12l10 3.5z" fill="#ffb36b"/>' +
+        '<path class="flame" d="M11 10 5 12l6 2z" fill="#fff1c2"/>' +
+        '<path d="M13 7l-5-5h6l6 5zM13 17l-5 5h6l6-5z" fill="#ff7d91"/>' +
+        '<path d="M10 7h18c8 0 13 3 16 5-3 2-8 5-16 5H10z" fill="#e3e9f7"/>' +
+        '<path d="M36 7.6c3.6.9 6.3 2.6 8 4.4-1.7 1.8-4.4 3.5-8 4.4z" fill="#ff7d91"/>' +
+        '<circle cx="28" cy="12" r="2.8" fill="#8fc1ff" stroke="#55648a" stroke-width="1.2"/>' +
+        "</svg>";
+      starfield.appendChild(ship);
+
+      document.body.prepend(starfield);
+
+      drawStars = function () {
+        var dpr = window.devicePixelRatio || 1;
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        var ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        var r = random(42);
+        var count = Math.round((w * h) / 3500);
+        for (var i = 0; i < count; i++) {
+          var x, y;
+          if (i % 3 === 0) {
+            // Denser band running diagonally, like a faint galactic arm
+            var t = r();
+            x = t * w;
+            y = (0.1 + t * 0.7) * h + (r() + r() + r() - 1.5) * 0.15 * h;
+          } else {
+            x = r() * w;
+            y = r() * h;
+          }
+          var radius = r() < 0.92 ? 0.3 + r() * 0.5 : 0.8 + r() * 0.6;
+          ctx.fillStyle = "rgba(215, 225, 255, " + (0.12 + r() * 0.45).toFixed(2) + ")";
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+      drawStars();
+
+      var pending = false;
+      window.addEventListener("resize", function () {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(function () {
+          pending = false;
+          if (root.classList.contains("interstellar")) drawStars();
+        });
+      });
+    };
+
+    var buttons = document.querySelectorAll(".mode-toggle [data-mode]");
+    var apply = function (mode) {
+      modes.forEach(function (m) { root.classList.toggle(m, m === mode); });
+      if (mode === "interstellar") {
+        if (starfield) drawStars();
+        else buildStarfield();
+      }
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.dataset.mode === mode ? "true" : "false");
+      });
+    };
+
+    var current = modes.filter(function (m) { return root.classList.contains(m); })[0] || "blue";
+    apply(current);
+
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        apply(b.dataset.mode);
+        try { localStorage.setItem("mode", b.dataset.mode); } catch (e) {}
+      });
+    });
+  })();
+</script>

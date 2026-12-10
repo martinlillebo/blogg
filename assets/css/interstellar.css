@@ -1,0 +1,147 @@
+/* Interstellar dark mode */
+
+html.interstellar {
+  --background-color: #060a17;
+  --heading-color: #e6eaf5;
+  --text-color: #bcc3d6;
+  --link-color: #9fb6ff;
+  --visited-color: #b8a2e8;
+  --blockquote-color: #d0d5e4;
+  color-scheme: dark;
+  background-color: var(--background-color);
+  background-image:
+    radial-gradient(ellipse 55% 45% at 0% 0%, rgba(70, 150, 180, 0.22), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 42% 45%, rgba(110, 75, 160, 0.2), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 75%, rgba(40, 70, 140, 0.14), transparent 70%),
+    linear-gradient(160deg, #0b1330 0%, #060a17 55%, #050812 100%);
+  background-attachment: fixed;
+}
+
+html.interstellar body {
+  background: transparent;
+}
+
+html.interstellar .starfield {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.starfield canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.starfield .twinkle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #f4f7ff;
+  box-shadow: 0 0 4px 1px rgba(190, 210, 255, 0.5);
+  opacity: 0.15;
+  animation: twinkle ease-in-out infinite;
+}
+
+.starfield .flare::before,
+.starfield .flare::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(220, 230, 255, 0.7), transparent);
+  transform: translate(-50%, -50%);
+}
+
+.starfield .flare::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield .twinkle {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .starfield .ship {
+    display: none;
+  }
+}
+
+/* A small rocket crosses the sky every two minutes, taking about one minute per pass */
+
+.starfield .ship {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  animation: ship-fly 120s linear 4s infinite;
+}
+
+.starfield .ship svg {
+  display: block;
+  filter: brightness(0.85) drop-shadow(0 0 4px rgba(160, 190, 255, 0.35));
+  animation: ship-bob 3s ease-in-out infinite alternate;
+}
+
+.starfield .ship .flame {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: ship-flame 0.15s ease-in-out infinite alternate;
+}
+
+@keyframes ship-fly {
+  0% {
+    opacity: 0.85;
+    transform: translate(-60px, 78vh) rotate(-14deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(calc(100vw + 60px), 28vh) rotate(-14deg);
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+    transform: translate(calc(100vw + 60px), 28vh) rotate(-14deg);
+  }
+}
+
+@keyframes ship-bob {
+  from {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(3px) rotate(2deg);
+  }
+}
+
+@keyframes ship-flame {
+  from {
+    transform: scaleX(0.6);
+    opacity: 0.7;
+  }
+  to {
+    transform: scaleX(1.15);
+    opacity: 1;
+  }
+}
+
+html.interstellar .highlight pre {
+  background-color: rgba(12, 18, 40, 0.85) !important;
+}

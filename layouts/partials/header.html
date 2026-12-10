@@ -1,0 +1,29 @@
+<a href="{{ "" | relURL }}" class="title">
+  <h2>{{ .Site.Title }}</h2>
+</a>
+<div class="mode-toggle" role="group" aria-label="Site style">
+  <button type="button" aria-pressed="true" data-mode="blue" aria-label="Blue mode" title="Blue mode">
+    <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+    </svg>
+  </button>
+  <button type="button" aria-pressed="false" data-mode="interstellar" aria-label="Interstellar dark mode" title="Interstellar dark mode">
+    <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+      <path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z" fill="currentColor" />
+    </svg>
+  </button>
+  <button type="button" aria-pressed="false" data-mode="newspaper" aria-label="Newspaper mode" title="Newspaper mode">
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 4h13v15a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z" />
+      <path d="M17 8h3v11a2 2 0 0 1-4 0" />
+      <path d="M7 8h7M7 12h7M7 16h4" />
+    </svg>
+  </button>
+</div>
+<div class="np-dateline" aria-hidden="true">
+  <span>Vol. I &middot; No. {{ len (where site.RegularPages "Type" "blog") }}</span>
+  <span class="np-date">{{ now.Format "Monday, January 2, 2006" }}</span>
+  <span>Price: Free</span>
+</div>
+<nav>{{- partial "nav.html" . -}}</nav>

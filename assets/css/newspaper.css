@@ -1,0 +1,251 @@
+/* Newspaper mode */
+
+html.newspaper {
+  --width: 860px;
+  --font-main: "UnifrakturMaguntia", "Old English Text MT", "Times New Roman", Times, serif;
+  --font-secondary: Georgia, "Times New Roman", Times, serif;
+  --background-color: #f2eee3;
+  --heading-color: #111;
+  --text-color: #1c1c1c;
+  --link-color: #111;
+  --visited-color: #111;
+  --blockquote-color: #111;
+  color-scheme: light;
+  background-color: #d9d4c7;
+}
+
+html.newspaper body {
+  margin: 24px auto;
+  padding: 24px 40px 0;
+  background-color: var(--background-color);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, transparent 60%, rgba(120, 100, 60, 0.12) 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15), 0 8px 24px rgba(0, 0, 0, 0.12);
+  text-shadow: 0 0 0.6px rgba(0, 0, 0, 0.35);
+}
+
+html.newspaper h1,
+html.newspaper h2,
+html.newspaper h3,
+html.newspaper h4,
+html.newspaper h5,
+html.newspaper h6 {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Masthead */
+
+html.newspaper header {
+  text-align: center;
+  border-bottom: 4px double var(--heading-color);
+  padding-bottom: 4px;
+}
+
+html.newspaper .title h2 {
+  font-family: var(--font-main);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 9vw, 4.6rem);
+  margin: 0.2em 0 0.15em;
+  letter-spacing: 0;
+}
+
+html.newspaper .title {
+  text-decoration: none;
+}
+
+html.newspaper .mode-toggle {
+  top: 0;
+}
+
+html.newspaper .np-dateline {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  border-top: 1px solid var(--heading-color);
+  border-bottom: 1px solid var(--heading-color);
+  padding: 3px 2px;
+  font-size: 0.8em;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+html.newspaper nav {
+  padding: 6px 0 2px;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+html.newspaper nav a {
+  margin: 0 0.6em;
+}
+
+/* Body copy */
+
+html.newspaper a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+html.newspaper main {
+  padding-top: 1em;
+}
+
+html.newspaper main > h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  text-align: center;
+  margin: 0.3em 0 0.2em;
+}
+
+html.newspaper main > h1 + p {
+  text-align: center;
+  margin-top: 0;
+  padding-bottom: 0.6em;
+  border-bottom: 1px solid var(--heading-color);
+}
+
+html.newspaper time {
+  font-family: var(--font-secondary);
+  font-style: italic;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+html.newspaper content {
+  display: block;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+@media (min-width: 640px) {
+  html.newspaper content {
+    column-count: 2;
+    column-gap: 2.2em;
+    column-rule: 1px solid rgba(0, 0, 0, 0.35);
+  }
+}
+
+html.newspaper content > :first-child {
+  margin-top: 0;
+}
+
+html.newspaper content > p:first-of-type::first-letter {
+  float: left;
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 700;
+  font-size: 3.6em;
+  line-height: 0.8;
+  padding: 0.06em 0.08em 0 0;
+}
+
+html.newspaper content h2,
+html.newspaper content h3,
+html.newspaper content h4 {
+  text-align: left;
+  break-after: avoid;
+}
+
+html.newspaper content pre,
+html.newspaper content table,
+html.newspaper content img,
+html.newspaper content figure,
+html.newspaper content blockquote {
+  break-inside: avoid;
+}
+
+html.newspaper img {
+  filter: grayscale(1) contrast(1.25) brightness(1.05);
+  mix-blend-mode: multiply;
+}
+
+html.newspaper blockquote {
+  border-left: 0;
+  border-top: 2px solid var(--heading-color);
+  border-bottom: 2px solid var(--heading-color);
+  margin: 1.2em 0;
+  padding: 0.4em 0.2em;
+  font-size: 1.15em;
+  text-align: center;
+}
+
+html.newspaper hr {
+  border-top: 1px solid var(--heading-color);
+}
+
+html.newspaper code {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+html.newspaper .highlight,
+html.newspaper .code {
+  filter: grayscale(1) invert(1) contrast(1.1);
+  mix-blend-mode: multiply;
+  text-shadow: none;
+}
+
+/* Blog list as headlines */
+
+html.newspaper ul.blog-posts {
+  margin: 0;
+  text-align: left;
+}
+
+html.newspaper ul.blog-posts li {
+  flex-direction: column;
+  padding: 0.6em 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  break-inside: avoid;
+}
+
+html.newspaper ul.blog-posts li span {
+  flex: none;
+  order: 1;
+  font-size: 0.85em;
+}
+
+html.newspaper ul.blog-posts li a {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 700;
+  font-size: 1.4em;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+html.newspaper ul.blog-posts li a:hover {
+  text-decoration: underline;
+}
+
+html.newspaper footer {
+  margin-top: 2em;
+  border-top: 4px double var(--heading-color);
+  font-size: 0.75em;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+}
+
+html.newspaper footer::after {
+  content: "Printed on the World Wide Web";
+}
+
+@media (max-width: 640px) {
+  html.newspaper body {
+    margin: 0;
+    padding: 16px 16px 0;
+  }
+
+  html.newspaper header {
+    padding-top: 30px;
+  }
+
+  html.newspaper .np-dateline {
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+  }
+}

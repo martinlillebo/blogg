@@ -1,0 +1,10 @@
+<script>
+  try {
+    var mode = localStorage.getItem("mode");
+    if (mode === "newspaper" || mode === "interstellar") document.documentElement.classList.add(mode);
+  } catch (e) {}
+</script>
+{{- $css := slice (resources.Get "css/mode-toggle.css") (resources.Get "css/newspaper.css") (resources.Get "css/interstellar.css") }}
+{{- with $css | resources.Concat "css/modes.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
+{{- end }}
